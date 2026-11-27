@@ -4,11 +4,11 @@ public class Tower : MonoBehaviour
 {
     [Header("Ustawienia Wieży")]
     public float range = 10f;          // Zasięg wieży
-    public float fireRate = 1f;        // Ile razy na sekundę strzela (1 = raz na sekundę)
-    public float damage = 1f;          // Ile obrażeń zadaje
+    public float fireRate = 1f;        // Ile razy na sekundę strzela
+    public float damage = 25f;         // Obrażenia zadawane przy jednym strzale
 
     [Header("Komponenty")]
-    public Transform partToRotate;     // Obiekt/lufa, który ma się obracać w stronę wroga (jeśli null, obraca się cała wieża)
+    public Transform partToRotate;     // Obiekt/lufa do obracania
 
     private float fireCountdown = 0f;
 
@@ -53,8 +53,6 @@ public class Tower : MonoBehaviour
         if (direction != Vector3.zero)
         {
             Quaternion lookRotation = Quaternion.LookRotation(direction);
-
-            // Jeśli mamy przypisaną osobną lufę/głowę do obracania, obracamy ją. Jak nie, obracamy cały obiekt.
             Transform targetToRotate = partToRotate != null ? partToRotate : transform;
             targetToRotate.rotation = Quaternion.Slerp(targetToRotate.rotation, lookRotation, Time.deltaTime * 10f);
         }
@@ -62,15 +60,19 @@ public class Tower : MonoBehaviour
 
     void Shoot(Transform target)
     {
-        // Rysujemy czerwoną linię w oknie Scene, żeby widzieć strzał
+        // Rysujemy czerwoną linię w oknie Scene jako wizualny strzał lasera
         Debug.DrawLine(transform.position, target.position, Color.red, 0.2f);
 
-        // Zamiast tworzyć pocisk, po prostu niszczymy wroga (na razie)
-        Destroy(target.gameObject);
-        Debug.Log("Wieża zestrzeliła wroga!");
+        // Pobieramy komponent EnemyHP z wroga i zadajemy mu obrażenia zamiast natychmiastowego niszczenia
+        EnemyHP enemyHP = target.GetComponent<EnemyHP>();
+        if (enemyHP != null)
+        {
+            enemyHP.TakeDamage(damage);
+            Debug.Log("Wieża uderzyła wroga laserem!");
+        }
     }
 
-    // Rysowanie zasięgu wieży na scenie (żeby było widać)
+    // Rysowanie zasięgu wieży na scenie
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;

@@ -2,28 +2,33 @@ using UnityEngine;
 
 public class Base : MonoBehaviour
 {
-    public float checkDistance = 1.5f;
-    private bool isGameOver = false; // Flaga zabezpieczająca przed spamem
+    public static bool isGameOver = false;
 
-    void Update()
+    void Start()
     {
-        if (isGameOver) return; // Jeśli gra już się skończyła, nic nie rób
+        isGameOver = false;
+        Time.timeScale = 1f; // Upewniamy się, że gra leci normalnie na starcie
+    }
 
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-
-        foreach (GameObject enemy in enemies)
+    void OnTriggerEnter(Collider other)
+    {
+        // Sprawdzamy, czy obiekt, który wjechał w bazę, ma tag "Enemy"
+        if (other.CompareTag("Enemy"))
         {
-            if (enemy != null)
-            {
-                float distance = Vector3.Distance(transform.position, enemy.transform.position);
-                if (distance <= checkDistance)
-                {
-                    isGameOver = true;
-                    Debug.Log("KONIEC GRY! Wróg dotarł do bazy.");
-                    Time.timeScale = 0f; // Zatrzymanie gry
-                    break;
-                }
-            }
+            GameOver();
         }
+    }
+
+    void GameOver()
+    {
+        if (isGameOver) return;//zabezpieczenie przed wielokrotnym wywołaniem
+        isGameOver = true;
+
+        Debug.Log("KONIEC GRY! Wróg dotarł do bazy.");
+
+        // Zatrzymujemy czas w grze natychmiast
+        Time.timeScale = 0f;
+
+        // Tutaj w przyszłości podepniesz wyskoczenie panelu Game Over UI
     }
 }
