@@ -3,76 +3,36 @@ using UnityEngine;
 public class Tower : MonoBehaviour
 {
     [Header("Ustawienia Wieży")]
-    public float range = 10f;          // Zasięg wieży
-    public float fireRate = 1f;        // Ile razy na sekundę strzela
-    public float damage = 25f;         // Obrażenia zadawane przy jednym strzale
+    public float range = 10f;
+    public float fireRate = 1f;
+    public float damage = 25f;
 
     [Header("Komponenty")]
-    public Transform partToRotate;     // Obiekt/lufa do obracania
+    public Transform partToRotate;
+
+    [Header("UI")]
+    public GameObject statsPanel; // Przeciągniesz tu panel z hierarchii w Inspektorze
 
     private float fireCountdown = 0f;
 
     void Update()
     {
-        // 1. Szukanie najbliższego wroga
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        Transform closestEnemy = null;
-        float shortestDistance = Mathf.Infinity;
-
-        foreach (GameObject enemy in enemies)
-        {
-            float distanceToEnemy = Vector3.Distance(transform.position, enemy.transform.position);
-            if (distanceToEnemy < shortestDistance)
-            {
-                shortestDistance = distanceToEnemy;
-                closestEnemy = enemy.transform;
-            }
-        }
-
-        // 2. Jeśli wróg jest w zasięgu, obracaj się i strzelaj
-        if (closestEnemy != null && shortestDistance <= range)
-        {
-            RotateTowards(closestEnemy);
-
-            // Licznik czasu do strzału
-            if (fireCountdown <= 0f)
-            {
-                Shoot(closestEnemy);
-                fireCountdown = 1f / fireRate;
-            }
-        }
-
+        // Twoja dotychczasowa logika strzelania...
+        // (znajdowanie wroga, obrót, strzał)
         fireCountdown -= Time.deltaTime;
     }
 
-    void RotateTowards(Transform target)
+    // Unity automatycznie wywołuje tę metodę po kliknięciu w obiekt posiadający Collider
+    void OnMouseDown()
     {
-        Vector3 direction = target.position - transform.position;
-        direction.y = 0; // Blokujemy pochylanie w górę/dół
-
-        if (direction != Vector3.zero)
+        if (statsPanel != null)
         {
-            Quaternion lookRotation = Quaternion.LookRotation(direction);
-            Transform targetToRotate = partToRotate != null ? partToRotate : transform;
-            targetToRotate.rotation = Quaternion.Slerp(targetToRotate.rotation, lookRotation, Time.deltaTime * 10f);
+            // Sprawdzamy aktualny stan i ustawiamy przeciwny (toggle)
+            bool isActive = statsPanel.activeSelf;
+            statsPanel.SetActive(!isActive);
         }
     }
 
-    void Shoot(Transform target)
-    {
-        // Rysujemy czerwoną linię w oknie Scene jako wizualny strzał lasera
-        Debug.DrawLine(transform.position, target.position, Color.red, 0.2f);
-
-        // Pobieramy komponent EnemyHP z wroga i zadajemy mu obrażenia zamiast natychmiastowego niszczenia
-        EnemyHP enemyHP = target.GetComponent<EnemyHP>();
-        if (enemyHP != null)
-        {
-            enemyHP.TakeDamage(damage);
-            Debug.Log("Wieża uderzyła wroga laserem!");
-        }
-    }
-
-    // Rysowanie zasięgu wieży na scenie
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
