@@ -4,7 +4,7 @@ using System.Collections;
 public class WaveSpawner : MonoBehaviour
 {
     [Header("Ustawienia Fali")]
-    public GameObject enemyPrefab;
+    public GameObject[] enemyPrefabs; // Tablica różnych wrogów (Kula i USB)
     public Transform spawnPoint;
     public Transform[] waypoints;
 
@@ -25,7 +25,7 @@ public class WaveSpawner : MonoBehaviour
         if (countdown <= 0f)
         {
             StartCoroutine(SpawnWave());
-            countdown = timeBetweenWaves; // Reset odliczania dopiero po zakończeniu fali
+            countdown = timeBetweenWaves;
             return;
         }
 
@@ -43,7 +43,7 @@ public class WaveSpawner : MonoBehaviour
         for (int i = 0; i < enemiesInWave; i++)
         {
             SpawnEnemy();
-            yield return new WaitForSeconds(0.5f); // Odstęp między wrogami
+            yield return new WaitForSeconds(0.5f);
         }
 
         isSpawning = false;
@@ -51,7 +51,13 @@ public class WaveSpawner : MonoBehaviour
 
     void SpawnEnemy()
     {
-        GameObject enemyGO = Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation);
+        if (enemyPrefabs.Length == 0) return;
+
+        // Losujemy jednego z dostępnych wrogów (np. kulę lub USB)
+        int randomIndex = Random.Range(0, enemyPrefabs.Length);
+        GameObject selectedEnemyPrefab = enemyPrefabs[randomIndex];
+
+        GameObject enemyGO = Instantiate(selectedEnemyPrefab, spawnPoint.position, spawnPoint.rotation);
         EnemyPathing pathing = enemyGO.GetComponent<EnemyPathing>();
         if (pathing != null)
         {
