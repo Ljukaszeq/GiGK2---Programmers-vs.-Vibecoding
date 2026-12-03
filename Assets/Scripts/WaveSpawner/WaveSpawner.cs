@@ -57,7 +57,7 @@ public class WaveSpawner : MonoBehaviour
         int randomIndex = Random.Range(0, enemyPrefabs.Length);
         GameObject selectedEnemyPrefab = enemyPrefabs[randomIndex];
 
-        GameObject enemyGO = Instantiate(selectedEnemyPrefab, spawnPoint.position, spawnPoint.rotation);
+        GameObject enemyGO = Instantiate(selectedEnemyPrefab, spawnPoint.position, selectedEnemyPrefab.transform.rotation);
         EnemyPathing pathing = enemyGO.GetComponent<EnemyPathing>();
         if (pathing != null)
         {
