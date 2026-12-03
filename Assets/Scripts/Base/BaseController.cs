@@ -19,7 +19,7 @@ public class BaseController : MonoBehaviour
     {
         currentHP -= damage;
         UpdateUI();
-        Debug.Log($"Baza dostała w palnik! Pozostałe HP: {currentHP}");
+        Debug.Log($"Wróg zaatakował bazę! Pozostałe HP: {currentHP}");
 
         if (currentHP <= 0)
         {
@@ -37,7 +37,7 @@ public class BaseController : MonoBehaviour
 
     void GameOver()
     {
-        Debug.Log("KONIEC GRY! Baza zniszczona.");
+        GameManager.Instance.LoseGame();
         Time.timeScale = 0f;
     }
 }

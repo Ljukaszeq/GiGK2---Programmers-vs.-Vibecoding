@@ -10,10 +10,11 @@ public class CameraZoom : MonoBehaviour
     private float currentZoom;
     void Start()
     {
-       currentZoom = GetComponent<Camera>().orthographicSize;
-    }   
+        currentZoom = 20f; // Tutaj wpisujesz swoją domyślną, szerszą wartość na start
+        GetComponent<Camera>().orthographicSize = currentZoom;
+    }
 
-   
+
     void Update()
     {
         if(Input.GetAxis("Mouse ScrollWheel") != 0f)
