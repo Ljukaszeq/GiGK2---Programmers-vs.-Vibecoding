@@ -109,7 +109,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPathing
   waypoints: []
-  moveSpeed: 19
+  moveSpeed: 10
   rotationSpeed: 5
 --- !u!114 &-6305979961663315339
 MonoBehaviour:
@@ -124,3 +124,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHP
   maxHealth: 100
+  rewardValue: 15

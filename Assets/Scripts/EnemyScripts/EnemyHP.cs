@@ -2,9 +2,11 @@ using UnityEngine;
 
 public class EnemyHP : MonoBehaviour
 {
-    [Header("Statystyki Wroga")]
     public float maxHealth = 100f;
     private float currentHealth;
+
+    [Header("Nagroda")]
+    public int rewardValue = 25; // Ile PI_Tokenów dostania gracz za tego wroga
 
     void Start()
     {
@@ -14,7 +16,6 @@ public class EnemyHP : MonoBehaviour
     public void TakeDamage(float amount)
     {
         currentHealth -= amount;
-
         if (currentHealth <= 0)
         {
             Die();
@@ -23,7 +24,10 @@ public class EnemyHP : MonoBehaviour
 
     void Die()
     {
-        // TO DO: wypadanie PI-Tokenów (ekonomia z GDD)
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.AddMoney(rewardValue);
+        }
         Destroy(gameObject);
     }
 }
