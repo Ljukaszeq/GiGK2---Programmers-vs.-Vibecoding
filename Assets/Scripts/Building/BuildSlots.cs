@@ -3,14 +3,14 @@ using UnityEngine;
 public class BuildSlot : MonoBehaviour
 {
     private GameObject towerOnSlot;
-    public int towerCost = 100; // Koszt można też przenieść do prefabu wieży, ale na razie zostanie tu
+    public int towerCost = 100;
 
     void OnMouseDown()
     {
         if (towerOnSlot != null)
             return;
 
-        // Sprawdzamy, czy gracz wybrał jakąś wieżę do postawienia
+
         GameObject towerToBuild = BuildManager.Instance.GetTowerToBuild();
         if (towerToBuild == null)
             return;

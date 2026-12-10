@@ -26,7 +26,6 @@ public class GameManager : MonoBehaviour
     {
         UpdateUI();
 
-        // Na start upewniamy się, że panele są wyłączone, a czas płynie normalnie
         if (winPanel != null) winPanel.SetActive(false);
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
         Time.timeScale = 1f;
@@ -65,7 +64,7 @@ public class GameManager : MonoBehaviour
         gameEnded = true;
         Debug.Log("Wygrana - włączam panel!");
         if (winPanel != null) winPanel.SetActive(true);
-        Time.timeScale = 0f; // Zatrzymuje grę
+        Time.timeScale = 0f; 
     }
 
     public void LoseGame()
@@ -74,10 +73,9 @@ public class GameManager : MonoBehaviour
         gameEnded = true;
         Debug.Log("Przegrana - włączam panel!");
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
-        Time.timeScale = 0f; // Zatrzymuje grę
+        Time.timeScale = 0f; 
     }
 
-    // Podepnij tę funkcję pod przycisk "Restart" w UI
     public void RestartLevel()
     {
         Time.timeScale = 1f;

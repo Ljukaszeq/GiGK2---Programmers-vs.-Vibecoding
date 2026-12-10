@@ -2,9 +2,8 @@ using UnityEngine;
 
 public class ShopButton : MonoBehaviour
 {
-    public GameObject towerPrefab; // Tutaj przeciągniesz prefab wieży
+    public GameObject towerPrefab;
 
-    // Ta funkcja zostanie wywołana po kliknięciu przycisku w grze
     public void SelectTower()
     {
         if (BuildManager.Instance != null)

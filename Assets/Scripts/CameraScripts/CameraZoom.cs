@@ -10,7 +10,7 @@ public class CameraZoom : MonoBehaviour
     private float currentZoom;
     void Start()
     {
-        currentZoom = 20f; // Tutaj wpisujesz swoją domyślną, szerszą wartość na start
+        currentZoom = 20f; 
         GetComponent<Camera>().orthographicSize = currentZoom;
     }
 

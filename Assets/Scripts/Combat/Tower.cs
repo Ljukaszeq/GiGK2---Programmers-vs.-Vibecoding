@@ -10,7 +10,7 @@ public class Tower : MonoBehaviour
 
     [Header("UI")]
     public GameObject statsPanel;
-    public TextMeshProUGUI statsText; // Przeciągniesz tutaj komponent Text (TMP) z panelu
+    public TextMeshProUGUI statsText; 
 
     private Transform target;
 
@@ -75,7 +75,6 @@ public class Tower : MonoBehaviour
             bool isActive = statsPanel.activeSelf;
             statsPanel.SetActive(!isActive);
 
-            // Jeśli panel się włącza, aktualizujemy tekst statystyk
             if (!isActive && statsText != null)
             {
                 statsText.text = $"Zasięg: {range}\nObrażenia: {damage}\nSzybkość Strzału: {fireRate}";

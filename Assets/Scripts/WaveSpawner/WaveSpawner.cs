@@ -4,12 +4,12 @@ using System.Collections;
 public class WaveSpawner : MonoBehaviour
 {
     [Header("Ustawienia Fali")]
-    public GameObject[] enemyPrefabs; // Tablica różnych wrogów (Kula i USB)
+    public GameObject[] enemyPrefabs; 
     public Transform spawnPoint;
     public Transform[] waypoints;
 
     public float timeBetweenWaves = 5f;
-    public int maxWaves = 10; // Maksymalna liczba fal do wygranej
+    public int maxWaves = 15; 
     private float countdown;
     private int waveIndex = 0;
     private bool isSpawning = false;
@@ -22,14 +22,12 @@ public class WaveSpawner : MonoBehaviour
 
     void Update()
     {
-        // Jeśli skończyliśmy wszystkie fale, sprawdzamy czy wrogowie zniknęli z planszy
         if (wavesCompleted)
         {
-            // Szukamy obiektów z tagiem "Enemy"
             if (GameObject.FindGameObjectsWithTag("Enemy").Length == 0)
             {
                 GameManager.Instance.WinGame();
-                enabled = this.enabled = false; // Wyłączamy skrypt, żeby się nie pętlił
+                enabled = this.enabled = false;
             }
             return;
         }
@@ -62,7 +60,6 @@ public class WaveSpawner : MonoBehaviour
 
         isSpawning = false;
 
-        // Jeśli to była ostatnia fala, zmieniamy flagę
         if (waveIndex >= maxWaves)
         {
             wavesCompleted = true;
@@ -77,8 +74,6 @@ public class WaveSpawner : MonoBehaviour
         GameObject selectedEnemyPrefab = enemyPrefabs[randomIndex];
 
         GameObject enemyGO = Instantiate(selectedEnemyPrefab, spawnPoint.position, selectedEnemyPrefab.transform.rotation);
-
-        // Upewnij się, że Twoje prefabry wrogów mają ustawiony Tag "Enemy" w Unity!
         enemyGO.tag = "Enemy";
 
         EnemyPathing pathing = enemyGO.GetComponent<EnemyPathing>();

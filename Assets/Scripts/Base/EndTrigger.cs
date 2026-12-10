@@ -3,7 +3,7 @@ using UnityEngine;
 public class EndTrigger : MonoBehaviour
 {
     public BaseController baseController;
-    public float triggerDistance = 1.5f; // Odległość, przy której wróg "uderza" w bazę
+    public float triggerDistance = 1.5f; 
 
     void Update()
     {
@@ -21,7 +21,7 @@ public class EndTrigger : MonoBehaviour
                         baseController.TakeDamage(10);
                     }
                     Destroy(enemy);
-                    break; // Niszczymy jednego na klatkę, żeby nie zdjąć całego HP naraz
+                    break; 
                 }
             }
         }
