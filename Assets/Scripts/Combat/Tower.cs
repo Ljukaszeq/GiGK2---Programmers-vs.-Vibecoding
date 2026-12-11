@@ -8,9 +8,18 @@ public class Tower : MonoBehaviour
     private float fireCountdown = 0f;
     public float damage = 25f;
 
+    [Header("Obrót")]
+    public Transform partToRotate;
+    public float turnSpeed = 10f;
+
+    [Header("Strzelanie")]
+    public GameObject bulletPrefab;
+    public Transform[] firePoints;
+    private int currentFirePointIndex = 0;
+
     [Header("UI")]
     public GameObject statsPanel;
-    public TextMeshProUGUI statsText; 
+    public TextMeshProUGUI statsText;
 
     private Transform target;
 
@@ -50,6 +59,8 @@ public class Tower : MonoBehaviour
         if (target == null)
             return;
 
+        LockOnTarget();
+
         if (fireCountdown <= 0f)
         {
             Shoot();
@@ -59,13 +70,37 @@ public class Tower : MonoBehaviour
         fireCountdown -= Time.deltaTime;
     }
 
-    void Shoot()
+    void LockOnTarget()
     {
-        EnemyHP enemyHP = target.GetComponent<EnemyHP>();
-        if (enemyHP != null)
+        if (partToRotate == null)
+            return;
+
+        Vector3 dir = target.position - partToRotate.position;
+        dir.y = 0f;
+
+        if (dir == Vector3.zero)
+            return;
+
+        Quaternion lookRotation = Quaternion.LookRotation(dir);
+        partToRotate.rotation = Quaternion.Lerp(partToRotate.rotation, lookRotation, Time.deltaTime * turnSpeed);
+    }
+
+  void Shoot()
+    {
+        if (bulletPrefab == null || firePoints == null || firePoints.Length == 0)
+            return;
+
+        Transform currentPoint = firePoints[currentFirePointIndex];
+
+        GameObject bulletGO = Instantiate(bulletPrefab, currentPoint.position, currentPoint.rotation);
+        Bullet bullet = bulletGO.GetComponent<Bullet>();
+
+        if (bullet != null)
         {
-            enemyHP.TakeDamage(damage);
+            bullet.Seek(target, damage);
         }
+
+        currentFirePointIndex = (currentFirePointIndex + 1) % firePoints.Length;
     }
 
     void OnMouseDown()
