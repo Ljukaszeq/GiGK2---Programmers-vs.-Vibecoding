@@ -11,6 +11,11 @@ public class BaseController : MonoBehaviour
 
     void Start()
     {
+        if (GameProgressManager.HasInstance)
+        {
+            maxHP = Mathf.RoundToInt(maxHP * GameProgressManager.Instance.BaseHpMultiplier);
+        }
+
         currentHP = maxHP;
         UpdateUI();
     }
@@ -37,7 +42,7 @@ public class BaseController : MonoBehaviour
 
     void GameOver()
     {
-        GameManager.Instance.LoseGame();
+        LevelGameManager.Instance.LoseGame();
         Time.timeScale = 0f;
     }
 }

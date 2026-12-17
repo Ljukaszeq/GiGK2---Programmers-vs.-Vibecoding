@@ -26,7 +26,7 @@ public class WaveSpawner : MonoBehaviour
         {
             if (GameObject.FindGameObjectsWithTag("Enemy").Length == 0)
             {
-                GameManager.Instance.WinGame();
+                LevelGameManager.Instance.WinGame();
                 enabled = this.enabled = false;
             }
             return;

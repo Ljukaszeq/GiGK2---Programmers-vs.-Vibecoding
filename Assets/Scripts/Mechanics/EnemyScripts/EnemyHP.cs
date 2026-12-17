@@ -39,9 +39,9 @@ public class EnemyHP : MonoBehaviour
 
     void Die()
     {
-        if (GameManager.Instance != null)
+        if (LevelGameManager.Instance != null)
         {
-            GameManager.Instance.AddMoney(rewardValue);
+            LevelGameManager.Instance.AddMoney(rewardValue);
         }
         Destroy(gameObject);
     }

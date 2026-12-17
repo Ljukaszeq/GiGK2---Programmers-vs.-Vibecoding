@@ -25,6 +25,11 @@ public class Tower : MonoBehaviour
 
     void Start()
     {
+        if (GameProgressManager.HasInstance)
+        {
+            fireRate *= GameProgressManager.Instance.AttackSpeedMultiplier;
+        }
+
         InvokeRepeating("UpdateTarget", 0f, 0.5f);
     }
 

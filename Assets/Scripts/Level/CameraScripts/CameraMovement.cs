@@ -22,7 +22,7 @@ public class CameraMovement : MonoBehaviour
 
     void Update()
     {
-        
+        if (Time.timeScale == 0f) return;
         if (Input.GetMouseButtonDown(0))
         {
             dragOrigin = Input.mousePosition;

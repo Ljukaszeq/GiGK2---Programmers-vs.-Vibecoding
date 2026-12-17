@@ -15,7 +15,7 @@ public class BuildSlot : MonoBehaviour
         if (towerToBuild == null)
             return;
 
-        if (GameManager.Instance != null && GameManager.Instance.SpendMoney(towerCost))
+        if (LevelGameManager.Instance != null && LevelGameManager.Instance.SpendMoney(towerCost))
         {
             towerOnSlot = Instantiate(towerToBuild, transform.position + Vector3.up * 0.5f, transform.rotation);
             Debug.Log("Wieża postawiona pomyślnie!");

@@ -2,9 +2,13 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
 
-public class GameManager : MonoBehaviour
+public class LevelGameManager : MonoBehaviour
 {
-    public static GameManager Instance;
+    public static LevelGameManager Instance;
+
+    [Header("Nagroda za poziom")]
+    public int levelNumber = 1;
+    public int baseGitCoinReward = 500;
 
     [Header("Ekonomia")]
     public int money = 150;
@@ -15,6 +19,8 @@ public class GameManager : MonoBehaviour
     public GameObject gameOverPanel;
 
     private bool gameEnded = false;
+    public GameObject pausePanel;
+    private bool isPaused = false;
 
     void Awake()
     {
@@ -24,6 +30,12 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        if (pausePanel != null) pausePanel.SetActive(false);
+        if (GameProgressManager.HasInstance)
+        {
+            money += GameProgressManager.Instance.BonusStartPiTokens;
+        }
+
         UpdateUI();
 
         if (winPanel != null) winPanel.SetActive(false);
@@ -47,6 +59,28 @@ public class GameManager : MonoBehaviour
         }
         return false;
     }
+    void Update()
+    {
+        if (gameEnded) return;
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            TogglePause();
+        }
+    }
+
+    public void TogglePause()
+    {
+        isPaused = !isPaused;
+        if (pausePanel != null) pausePanel.SetActive(isPaused);
+        Time.timeScale = isPaused ? 0f : 1f;
+    }
+
+    public void ResumeGame()
+    {
+        if (!isPaused) return;
+        TogglePause();
+    }
 
     void UpdateUI()
     {
@@ -62,6 +96,10 @@ public class GameManager : MonoBehaviour
     {
         if (gameEnded) return;
         gameEnded = true;
+        if (GameProgressManager.HasInstance)
+        {
+            GameProgressManager.Instance.CompleteLevel(levelNumber, baseGitCoinReward);
+        }
         Debug.Log("Wygrana - włączam panel!");
         if (winPanel != null) winPanel.SetActive(true);
         Time.timeScale = 0f; 
@@ -80,5 +118,10 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    public void ReturnToHub()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Hub");
     }
 }
